@@ -101,11 +101,20 @@ input:checked + .slider {
     text-align: right;
 }
 
+.buffer,
+.action {
+    height: 50px;
+}
+
 .display-bottom {
     height: 100px;
     color: var(--primary);
     font-size: 85px;
     text-align: right;
+}
+
+.input {
+    height: 100px;
 }
 
 .blocks-wrapper {

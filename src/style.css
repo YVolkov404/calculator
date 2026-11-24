@@ -4,6 +4,10 @@
     --tertiary: #da3e52;
 }
 
+body {
+    user-select: none;
+}
+
 .anonymous-pro-regular {
     font-family: 'Anonymous Pro', monospace;
     font-style: normal;
@@ -23,7 +27,7 @@
     left: 50%;
     flex-direction: column;
     gap: 5px;
-    width: 495px;
+    width: 501px;
     text-align: right;
     transform: translate(-50%, -50%);
 }
@@ -86,6 +90,7 @@ input:checked + .slider {
     padding: 5px;
     background-color: var(--secondary);
     border-radius: 15px;
+    box-sizing: content-box;
     margin-bottom: 25px;
 }
 
@@ -128,7 +133,7 @@ button {
     color: var(--primary);
     font-size: 85px;
     font-weight: 700;
-    letter-spacing: -0.5rem;
+    letter-spacing: -0.7rem;
     box-shadow: 3px 4px 1px 0px var(--tertiary);
     transition: all 0.1s ease;
 }

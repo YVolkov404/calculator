@@ -8,6 +8,8 @@ body {
     user-select: none;
 }
 
+/** Fonts block: anonymous & cuprum font-family  */
+
 .anonymous-pro-regular {
     font-family: 'Anonymous Pro', monospace;
     font-style: normal;
@@ -19,6 +21,15 @@ body {
     font-style: normal;
     font-weight: 700;
 }
+
+.cuprum-bold {
+    font-family: 'Cuprum', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-optical-sizing: auto;
+}
+
+/** Main css styles block */
 
 .wrapper {
     display: flex;
@@ -103,7 +114,15 @@ input:checked + .slider {
 
 .buffer,
 .action {
+    display: flex;
+    flex-direction: column;
     height: 50px;
+    font-size: 50px;
+    font-weight: 700;
+}
+
+.action {
+    line-height: 3rem;
 }
 
 .display-bottom {
@@ -132,6 +151,7 @@ input:checked + .slider {
 button {
     display: flex;
     justify-content: center;
+    align-content: center;
     align-items: center;
     width: 100px;
     height: 100px;
@@ -158,10 +178,19 @@ button:active {
     font-size: 94px;
 }
 
-.line-height {
+button.line-height {
     align-items: baseline;
-    line-height: 5.5rem;
+    line-height: 5.8rem;
+    letter-spacing: -0.4rem;
+}
+
+button[data-action='operator'] {
+    line-height: 5.7rem;
     letter-spacing: -0.7rem;
+}
+
+button.cuprum-bold {
+    letter-spacing: -0.15rem;
 }
 
 .font-size {
@@ -180,6 +209,12 @@ button:active {
     border: 3px solid var(--primary);
 }
 
+.light .buffer,
+.light .action {
+    font-size: 50px;
+    font-weight: 400;
+}
+
 .light .display {
     background-color: inherit;
     border: 3px solid var(--primary);
@@ -196,6 +231,21 @@ button:active {
     box-shadow: 2px 3px 1px 0px var(--primary);
 }
 
+.light button.line-height {
+    line-height: 5.4rem;
+}
+
+.light button[data-action='operator'] {
+    line-height: 5.2rem;
+    letter-spacing: -0.7rem;
+}
+
+.light button[data-action='operator'].cuprum-bold {
+    font-size: 58px;
+    font-weight: 400;
+    letter-spacing: -0.3rem;
+}
+
 .light button:active {
     box-shadow: none;
 }
@@ -205,8 +255,17 @@ button:active {
         font-size: 62px;
     }
 
-    .light .line-height {
-        line-height: 4rem;
+    .light button.line-height {
+        line-height: 3.8rem;
+    }
+
+    .light button[data-action='operator'] {
+        line-height: 3.9rem;
+        letter-spacing: -0.7rem;
+    }
+
+    .light button[data-action='operator'].cuprum-bold {
+        font-size: 48px;
     }
 
     .light .font-size {
@@ -230,9 +289,20 @@ button:active {
         height: 150px;
     }
 
+    .action {
+        font-size: 32px;
+    }
+
     .display-top,
-    .display-bottom {
-        height: 70px;
+    .display-bottom,
+    .input {
+        height: 75px;
+    }
+
+    .buffer,
+    .action {
+        gap: 3px;
+        height: 40px;
     }
 
     .display-bottom {
@@ -243,6 +313,20 @@ button:active {
         width: 75px;
         height: 75px;
         font-size: 65px;
+        letter-spacing: -0.5rem;
+    }
+
+    button.line-height {
+        line-height: 4rem;
+    }
+
+    button[data-action='operator'] {
+        line-height: 4.2rem;
+        letter-spacing: -0.6rem;
+    }
+
+    button.cuprum-bold {
+        font-size: 55px;
     }
 
     .square-type {

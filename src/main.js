@@ -12,8 +12,8 @@ const equalButton = document.querySelector(`[data-action='equal']`);
 // ! --------------------------------------------------------------
 
 const INITIAL_VALUE = '0';
-let firstOperand = Number(INITIAL_VALUE);
-let secondOperand = Number(INITIAL_VALUE);
+let firstOperand = 0;
+let secondOperand = 0;
 let actionOperator = null;
 let shouldResetDisplay = false;
 
@@ -39,7 +39,9 @@ for (const operand of operands) {
 for (const operator of operators) {
     operator.addEventListener('click', () => {
         actionOperator = operator.value;
-        firstOperand = Number(inputCell.textContent);
+        if (inputCell.textContent !== '') {
+            firstOperand = Number(inputCell.textContent);
+        }
 
         bufferCell.textContent = firstOperand;
         actionCell.textContent = actionOperator;
@@ -67,15 +69,18 @@ equalButton.addEventListener('click', () => {
         case '/':
             if (secondOperand === 0) {
                 bufferCell.textContent = 'Error!';
-            }
-            if (bufferCell.textContent === 'Error!') {
+                inputCell.textContent = '';
                 actionCell.textContent = '';
+
+                firstOperand = 0;
+                secondOperand = 0;
+                actionOperator = null;
                 return;
             }
             result = firstOperand / secondOperand;
             break;
         case '%':
-            result = (secondOperand / 100) * firstOperand;
+            result = (secondOperand * firstOperand) / 100;
             break;
 
         default:
@@ -84,10 +89,13 @@ equalButton.addEventListener('click', () => {
     inputCell.textContent = result.toString().slice(0, 9);
 
     firstOperand = result;
+    secondOperand = 0;
+    actionOperator = null;
 
-    secondOperand = Number(INITIAL_VALUE);
     bufferCell.textContent = '';
     actionCell.textContent = '';
+
+    // shouldResetDisplay = true;
 });
 
 // ! --------------------------------------------------------------
@@ -97,10 +105,19 @@ acButton.addEventListener('click', () => {
     bufferCell.textContent = '';
     actionCell.textContent = '';
 
-    firstOperand = Number(INITIAL_VALUE);
+    firstOperand = 0;
+    secondOperand = 0;
+    actionOperator = null;
+    shouldResetDisplay = false;
 });
 
 ceButton.addEventListener('click', () => {
+    if (shouldResetDisplay) {
+        inputCell.textContent = INITIAL_VALUE;
+        shouldResetDisplay = false;
+        return;
+    }
+
     inputCell.textContent = inputCell.textContent.slice(0, -1);
 
     if (inputCell.textContent === '') {

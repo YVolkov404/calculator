@@ -260,8 +260,8 @@ button.cuprum-bold {
     }
 
     .light button[data-action='operator'] {
-        line-height: 3.9rem;
-        letter-spacing: -0.7rem;
+        line-height: 3.8rem;
+        letter-spacing: -0.5rem;
     }
 
     .light button[data-action='operator'].cuprum-bold {
